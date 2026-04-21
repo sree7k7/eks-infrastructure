@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-workloads
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/sree7k7/eks-GitOps.git' # UPDATE THIS
+    targetRevision: HEAD
+    path: apps # Watching the apps folder this time
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
